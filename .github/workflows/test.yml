@@ -20,14 +20,14 @@ jobs:
       BUNDLE_GEMFILE: ${{ matrix.gemfile }}
 
     steps:
-    - uses: actions/checkout@v3
-    - uses: ruby/setup-ruby@v1
+    - uses: actions/checkout@v3.7.0
+    - uses: ruby/setup-ruby@v1.346.0
       with:
         ruby-version: ${{ matrix.ruby }}
     - run: bundle install
     - run: bundle exec rake
     - name: Upload coverage
-      uses: codecov/codecov-action@v3
+      uses: codecov/codecov-action@v3.1.6
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         files: coverage/coverage.lcov
